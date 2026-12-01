@@ -74,3 +74,17 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
+
+# Archivos generados dentro del proyecto Unreal
+Unreal/Binaries/
+Unreal/Build/
+Unreal/DerivedDataCache/
+Unreal/Intermediate/
+Unreal/Saved/
+Unreal/Plugins/**/Binaries/
+Unreal/Plugins/**/Intermediate/
+
+# Paquetes de distribución y copias de Blender
+*.apk
+*.aab
+*.blend[0-9]

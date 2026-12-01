@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.blend binary
+*.fbx binary
+*.uasset binary
+*.umap binary
+*.png binary

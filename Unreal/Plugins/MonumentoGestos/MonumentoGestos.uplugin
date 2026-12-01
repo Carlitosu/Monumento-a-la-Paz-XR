@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "FriendlyName": "Gestos del Monumento",
+  "EnabledByDefault": true,
+  "CanContainContent": false,
+  "SupportedTargetPlatforms": ["Android"],
+  "Modules": [
+    {
+      "Name": "MonumentoGestos",
+      "Type": "Runtime",
+      "LoadingPhase": "Default",
+      "PlatformAllowList": ["Android"]
+    }
+  ]
+}
