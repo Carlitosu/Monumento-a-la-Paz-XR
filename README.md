@@ -8,4 +8,4 @@ Abre `Unreal/MonumentoPazXR.uproject` con Unreal Engine 5.8 y `Monumento-a-la-Pa
 
 ## Probar en Android
 
-Descarga el APK de la sección [Releases](https://github.com/Carlitosu/Monumento-a-la-Paz-XR/releases) e instálalo en un teléfono Android compatible con ARCore. Si vas a compilarlo, configura el SDK, el NDK y Java en Unreal.
+Instala el APK que comparte el grupo en un teléfono Android compatible con ARCore. Si vas a compilarlo, configura el SDK, el NDK y Java en Unreal.
