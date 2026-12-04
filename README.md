@@ -9,3 +9,7 @@ Abre `Unreal/MonumentoPazXR.uproject` con Unreal Engine 5.8 y `Monumento-a-la-Pa
 ## Probar en Android
 
 Instala el APK que comparte el grupo en un teléfono Android compatible con ARCore. Si vas a compilarlo, configura el SDK, el NDK y Java en Unreal.
+
+1. Apunta la cámara a una mesa o al suelo y toca la pantalla para colocar la maqueta.
+2. Toca **Cambiar a noche** en la esquina superior derecha. La maqueta toma un tono azul y los cuatro faroles iluminan la plaza con luz cálida.
+3. Toca **Cambiar a día** en el mismo lugar para volver a la iluminación diurna.

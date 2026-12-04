@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Modules/ModuleManager.h"
 #include "MonumentoHistoria.h"
+#include "MonumentoIluminacion.h"
 
 #define LOCTEXT_NAMESPACE "MonumentoColocacion"
 
@@ -26,6 +27,7 @@ public:
     {
         FWorldDelegates::OnWorldPostActorTick.Remove(TickHandle);
         UnbindPlacementInput();
+        Lighting.BindWorld(nullptr);
         if (Viewport.IsValid() && History.IsValid())
         {
             Viewport->RemoveViewportWidgetContent(History.ToSharedRef());
@@ -42,6 +44,7 @@ private:
     TWeakObjectPtr<UClass> MonumentClass;
     TWeakObjectPtr<UGameViewportClient> Viewport;
     TSharedPtr<SMonumentoHistoria> History;
+    FMonumentoIluminacion Lighting;
     FVector2D PreviousSeparation = FVector2D::ZeroVector;
     FVector2D TouchStart = FVector2D::ZeroVector;
     TOptional<FVector2D> PlacementPoint;
@@ -257,6 +260,7 @@ private:
         if (ActiveWorld.Get() != World)
         {
             ActiveWorld = World;
+            Lighting.BindWorld(World);
             Monument.Reset();
             PlacementPoint.Reset();
             bWaitingForTap = false;
@@ -284,7 +288,8 @@ private:
             }
             Viewport = GameViewport;
             History = SNew(SMonumentoHistoria)
-                .OnReposition(FSimpleDelegate::CreateRaw(this, &FMonumentoGestos::ToggleReposition));
+                .OnReposition(FSimpleDelegate::CreateRaw(this, &FMonumentoGestos::ToggleReposition))
+                .OnLighting(FSimpleDelegate::CreateRaw(&Lighting, &FMonumentoIluminacion::Toggle));
             GameViewport->AddViewportWidgetContent(History.ToSharedRef(), 10);
         }
         if (History.IsValid() && History->IsOpen())
@@ -325,6 +330,8 @@ private:
         }
 
         UpdatePlacement(World, Controller);
+        UStaticMeshComponent* VisibleMesh = Monument.IsValid() ? FindVisibleMesh(Monument.Get()) : nullptr;
+        Lighting.UpdateMesh(VisibleMesh);
         if (History.IsValid())
         {
             FText Hint;
@@ -353,8 +360,8 @@ private:
             }
             History->SetPlacementHint(Hint);
             History->SetRepositionState(Monument.IsValid(), bRepositionRequested);
-            History->UpdateExplorePoints(*Controller,
-                Monument.IsValid() && !bRepositionRequested ? FindVisibleMesh(Monument.Get()) : nullptr);
+            History->SetNightLighting(Lighting.IsNight());
+            History->UpdateExplorePoints(*Controller, bRepositionRequested ? nullptr : VisibleMesh);
         }
 
         const FVector2D Separation = Second - First;
@@ -371,7 +378,7 @@ private:
             return;
         }
 
-        if (UStaticMeshComponent* Mesh = FindVisibleMesh(Monument.Get()))
+        if (UStaticMeshComponent* Mesh = VisibleMesh)
         {
             const double Ratio = Distance / PreviousSeparation.Size();
             const double Scale = FMath::Clamp(Mesh->GetRelativeScale3D().X * Ratio, 0.5, 2.0);

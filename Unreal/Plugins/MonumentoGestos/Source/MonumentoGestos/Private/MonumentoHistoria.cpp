@@ -48,6 +48,26 @@ void SMonumentoHistoria::Construct(const FArguments& InArgs)
                 .Justification(ETextJustify::Center)
             ]
         ]
+        + SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(24.0f, 156.0f, 32.0f, 0.0f)
+        [
+            SNew(SButton)
+            .Visibility_Lambda([this] { return bOpen || !bCanReposition ? EVisibility::Collapsed : EVisibility::Visible; })
+            .ContentPadding(FMargin(21.0f, 13.0f)).IsFocusable(false)
+            .OnClicked_Lambda([Lighting = InArgs._OnLighting]
+            {
+                Lighting.ExecuteIfBound();
+                return FReply::Handled();
+            })
+            [
+                SNew(STextBlock)
+                .Text_Lambda([this]
+                {
+                    return bNightLighting ? LOCTEXT("ToDay", "Cambiar a día") : LOCTEXT("ToNight", "Cambiar a noche");
+                })
+                .Font(FCoreStyle::GetDefaultFontStyle("Bold", 23))
+                .ColorAndOpacity(Accent)
+            ]
+        ]
         + SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(32.0f, 0.0f, 32.0f, 72.0f)
         [
             SNew(SButton)
